@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Daily Benefits | 30 Active Rewards</title>
+  <meta name="description" content="Unlock your daily rewards and exclusive perks. 30 live offers across 10 tiers. Claim and enjoy instantly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a1f0a, #0a0c1a, #02040f);
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .content-area {
+      flex: 3;
+      min-width: 250px;
+    }
+
+    .level-sidebar {
+      flex: 0.9;
+      min-width: 200px;
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+      background: rgba(20, 25, 35, 0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      height: fit-content;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .level-sidebar h3 {
+      color: #ffd6a5;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .level-sidebar h3 i {
+      color: #4ade80;
+    }
+
+    .triggers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .level-btn {
+      background: linear-gradient(105deg, #1a1e32, #11152a);
+      border: 1px solid #fb923c;
+      border-radius: 60px;
+      padding: 8px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #ffdead;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .level-btn i {
+      font-size: 0.75rem;
+      color: #4ade80;
+    }
+
+    .level-btn:hover {
+      background: linear-gradient(105deg, #2a2f4a, #1a1f38);
+      border-color: #f97316;
+      transform: translateY(-2px);
+    }
+
+    .level-btn.active {
+      background: linear-gradient(105deg, #ea580c, #c2410c);
+      border-color: #fdba74;
+      color: white;
+    }
+
+    .level-btn.active i {
+      color: #fef3c7;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fb923c, #f97316, #4ade80, #fdba74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 550px) {
+      .hero h1 {
+        font-size: 1.5rem;
+        gap: 6px;
+      }
+      .hero h1 i {
+        font-size: 1.3rem;
+      }
+    }
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 1.2rem;
+        gap: 5px;
+      }
+      .hero h1 i {
+        font-size: 1rem;
+      }
+    }
+
+    .hero h1 i {
+      background: none;
+      -webkit-text-fill-color: #f97316;
+      font-size: 2rem;
+    }
+
+    .bottom-description {
+      text-align: center;
+      margin: 1rem 0 1.5rem 0;
+      color: #86efac;
+      font-size: 0.9rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stats-card {
+      background: rgba(10, 14, 30, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 2rem;
+      margin-bottom: 0;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fcd9b6;
+      font-weight: 600;
+    }
+
+    .total-box i {
+      font-size: 2rem;
+      color: #4ade80;
+    }
+
+    .total-number {
+      background: #0a0e20;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fbbf24;
+      font-family: monospace;
+      letter-spacing: 2px;
+      border: 1px solid #4ade80;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2d3a5e;
+    }
+
+    .dot.active {
+      background: #10b981;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 1.5rem 0 1rem 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(251, 146, 60, 0.5);
+    }
+
+    .section-title i {
+      font-size: 1.5rem;
+      color: #4ade80;
+    }
+
+    .section-title h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fee3c0;
+    }
+
+    .badge {
+      background: #f97316;
+      padding: 2px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0a0a1a;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .btn-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .btn-grid::-webkit-scrollbar-track {
+      background: #1e253e;
+      border-radius: 10px;
+    }
+    .btn-grid::-webkit-scrollbar-thumb {
+      background: #4ade80;
+      border-radius: 10px;
+    }
+
+    .offer-btn {
+      background: linear-gradient(105deg, #13182e, #0c1022);
+      border: 1px solid #3b3f66;
+      border-radius: 60px;
+      padding: 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .offer-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(105deg, #1c2340, #12172e);
+      border-color: #4ade80;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    }
+
+    .offer-btn.disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      pointer-events: none;
+      background: linear-gradient(105deg, #1a2a1a, #0f1f0f);
+      border-color: #4a6a4a;
+      transform: none;
+    }
+    .offer-btn.disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .offer-btn.disabled .click-count {
+      background: #1a3a1a;
+      color: #6a9e6a;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .btn-left i {
+      font-size: 1.2rem;
+      color: #f97316;
+      min-width: 28px;
+      text-align: center;
+    }
+    .btn-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .click-count {
+      background: #00000055;
+      border-radius: 40px;
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4ade80;
+      border: 0.5px solid #4ade80;
+      font-family: monospace;
+      min-width: 50px;
+      text-align: center;
+    }
+    .offer-btn.clicked {
+      background: linear-gradient(105deg, #0f3b2a, #0a261c);
+      border-color: #10b981;
+    }
+    .offer-btn.clicked .click-count {
+      background: #064e3b;
+      color: #facc15;
+    }
+
+    .reset-btn {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid #f97316;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #fdba74;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reset-btn:hover {
+      background: #f9731630;
+      color: #ffffff;
+      border-color: #4ade80;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: #6b9e6b;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .main-container { flex-direction: column; }
+      .level-sidebar { display: none; }
+      .mobile-tier-bar {
+        display: block;
+        background: rgba(20, 25, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border-radius: 1.5rem;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(251, 146, 60, 0.5);
+      }
+      .mobile-tier-bar h3 {
+        color: #ffd6a5;
+        font-size: 1rem;
+        text-align: center;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .mobile-triggers {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .mobile-tier-btn {
+        background: linear-gradient(105deg, #1a1e32, #11152a);
+        border: 1px solid #fb923c;
+        border-radius: 60px;
+        padding: 6px 0;
+        font-weight: 700;
+        font-size: 0.65rem;
+        color: #ffdead;
+        cursor: pointer;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .mobile-tier-btn i { font-size: 0.65rem; color: #4ade80; }
+      .mobile-tier-btn.active {
+        background: linear-gradient(105deg, #ea580c, #c2410c);
+        border-color: #fdba74;
+        color: white;
+      }
+      .btn-grid { max-height: 45vh; }
+      .stats-card { margin-top: 1.5rem; }
+    }
+    @media (min-width: 851px) {
+      .mobile-tier-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  <div class="content-area">
+    <div class="hero">
+      <h1><i class="fas fa-calendar-day"></i> DAILY BENEFITS <i class="fas fa-gem"></i></h1>
+    </div>
+
+    <div class="mobile-tier-bar" id="mobileTierBar">
+      <h3><i class="fas fa-layer-group"></i> Select Your Tier</h3>
+      <div class="mobile-triggers" id="mobileTriggers"></div>
+    </div>
+
+    <div class="section-title" id="dynamicSectionTitle">
+      <i class="fas fa-chart-simple"></i>
+      <h2 id="levelName">Tier 1 · Starter Pack</h2>
+      <div class="badge" id="levelBadge">3 Offers</div>
+    </div>
+    <div id="offersGrid" class="btn-grid"></div>
+
+    <div class="stats-card">
+      <div class="total-box">
+        <i class="fas fa-chart-line"></i>
+        <span>Total Clicks</span>
+        <div class="total-number" id="totalClicks">0</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot"></i> Pending</span>
+        <span><i class="dot active"></i> Claimed</span>
+      </div>
+    </div>
+
+    <div class="bottom-description">
+      <i class="fas fa-shield-alt"></i> Explore fresh daily rewards from our curated selection. Each tier brings new opportunities to collect your benefits.
+    </div>
+
+    <footer>
+      <span><i class="far fa-clock"></i> 30 Active Offers · 10 Exclusive Tiers · Instant Access</span>
+      <div class="reset-btn" id="resetAllBtn"><i class="fas fa-trash-alt"></i> Reset Counters</div>
+    </footer>
+  </div>
+
+  <div class="level-sidebar">
+    <h3><i class="fas fa-layer-group"></i> Select Your Tier</h3>
+    <div class="triggers-grid" id="desktopTriggers"></div>
+  </div>
+</div>
+
+<script>
+  // ========== 30 NEW reactahead.com LINKS (as provided) ==========
+  const FULL_LINKS_SET = [
+    "https://reactahead.com/a7s3tafw?key=927f6ff8cfce21cc571e0d42aaa1458d",
+    "https://reactahead.com/umxzbsspv?key=c3e94dc740d6eca66b745db9fbddc639",
+    "https://reactahead.com/gk637bzk?key=c159e08664ce4f83173141df61658520",
+    "https://reactahead.com/myecsxjiq?key=9a5344462f2ee187444365e11ad72bf2",
+    "https://reactahead.com/tvue03fy?key=19dd3fe35f7bcbc2d6312f0de84716a5",
+    "https://reactahead.com/t02aggvik?key=55624719fcfb73360513a3942db3ae84",
+    "https://reactahead.com/dgqq7gj0xx?key=500c0a94de8501793d00006af38b8808",
+    "https://reactahead.com/u5p0zw5c?key=58378d1be3a52e25bafbf3a2c9d43c1c",
+    "https://reactahead.com/gq52qmy3?key=739363161c347242f296b34585da2412",
+    "https://reactahead.com/xi0vh6pcr?key=9794e9a31b9dee95374033cd3fa01d79",
+    "https://reactahead.com/if9jsvfkh?key=ee533051791c7fd21f23b947532fcbd9",
+    "https://reactahead.com/v2gws9efy?key=24199dc17b4c2742b40feaa726dab20d",
+    "https://reactahead.com/tajguqj8?key=cdc77ee12ecb515a4a6cf60c48773e17",
+    "https://reactahead.com/rjxw2ypre?key=48aa97ffceae6ef7211349a05e28bdc4",
+    "https://reactahead.com/mdwrkm3g?key=7717885d49d537f9e918608766eac2fb",
+    "https://reactahead.com/mz7ykfngc?key=811ff7f8ce61c829511f9b16e523bfe6",
+    "https://reactahead.com/jyvtnaw28b?key=34ff6e523ca520bf48dea1e53eee7aa7",
+    "https://reactahead.com/hbzawbe6?key=b27c1e333609b0fe42675d7e09449572",
+    "https://reactahead.com/ycndughe?key=34d7ee4feafd330c75da694921f85273",
+    "https://reactahead.com/y8j0225h?key=dc242e5ab53cca195bce181ef124fbc6",
+    "https://reactahead.com/jmdwcewb?key=7798b21b6e9f9a83bbc465f8c10746b8",
+    "https://reactahead.com/srqjy1im2?key=b43c1170f994ca0e65be98f06f6eade6",
+    "https://reactahead.com/wnr2t8g4p0?key=8c6e6d7f6799800ea389151e88a449c3",
+    "https://reactahead.com/qrcjsz95si?key=3fe836c0cc4e001f1c9c5d970c9ca87a",
+    "https://reactahead.com/q0bvbp9z?key=76fbd93bab9835289e2de2c5fe444bc6",
+    "https://reactahead.com/t4jzmw05tw?key=714efc0fea40ce81a072b4c6477a4ad1",
+    "https://reactahead.com/dy2qxnasf7?key=79e06c8c8854cb7d89dc2e25a88866d5",
+    "https://reactahead.com/jddg8pfh?key=9704aea933881cb53622a2d82739fa83",
+    "https://reactahead.com/s1wuns5h0z?key=2b097d80ec23bdb40f854a04bb2e423d",
+    "https://reactahead.com/vx1ktbtgjv?key=0aab07bd887d173885cbb8483fc83743"
+  ];
+
+  // ========== FRESH PROMOTIONAL OFFER NAMES (30 unique, safe & engaging) ==========
+  const COMPLIANT_OFFER_NAMES = [
+    "⭐ Morning Boost Pass", "🎁 Daily Treat Box", "✨ Fresh Start Bundle", "⚡ Quick Reward Voucher", "💎 Early Bird Special",
+    "🌟 Midday Magic Pack", "🏆 Progress Unlock", "🚀 Express Bonus", "🎯 Focus Reward", "🔑 Daily Access Key",
+    "📀 Digital Goodie Bag", "🕹️ Power-Up Pack", "🎧 Audio Perks Bundle", "📱 Mobile Reward Drop", "💡 Bright Idea Token",
+    "🛡️ Daily Shield Plus", "📚 Learn & Earn Pass", "🎨 Creator Bonus Kit", "⚙️ Utility Perk Pack", "🔔 Daily Alert Reward",
+    "🌐 Web Explorer Pack", "🧩 Puzzle Bonus", "🎵 Rhythm Perks", "📸 Snapshot Reward", "🕶️ Daily Stealth Bonus",
+    "🍀 Lucky Daily Spin", "🧭 Daily Navigator", "🎲 Roll & Reward", "🃏 Daily Wildcard", "🎈 Everyday Celebration"
+  ];
+
+  // Matching icon set (FontAwesome names)
+  const ICON_SET = [
+    "star", "gift", "sun", "bolt", "gem", "sun", "trophy", "rocket", "bullseye", "key",
+    "database", "gamepad", "headphones", "mobile-alt", "lightbulb", "shield-alt", "book", "palette", "cogs", "bell",
+    "globe", "puzzle-piece", "music", "camera", "sunglasses", "leaf", "compass", "dice-d6", "star-of-life", "balloon"
+  ];
+
+  // Shuffle array (Fisher-Yates)
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // Persistent random ordering for each user
+  function getPersistentOfferOrder() {
+    const ORDER_KEY = "dailyBenefitsOrderV5";
+    const saved = localStorage.getItem(ORDER_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.length === 30) return parsed;
+    }
+    const order = Array.from({ length: 30 }, (_, i) => i);
+    shuffleArray(order);
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+    return order;
+  }
+
+  // Build mixed offers based on persistent shuffle
+  function buildShuffledOfferList() {
+    const order = getPersistentOfferOrder();
+    const combined = [];
+    for (let i = 0; i < 30; i++) {
+      const idx = order[i];
+      combined.push({
+        name: COMPLIANT_OFFER_NAMES[idx % COMPLIANT_OFFER_NAMES.length],
+        icon: ICON_SET[idx % ICON_SET.length],
+        link: FULL_LINKS_SET[idx],
+        globalId: idx
+      });
+    }
+    return combined;
+  }
+
+  const shuffledMasterList = buildShuffledOfferList();
+
+  // Split into 10 tiers (3 offers each)
+  const TIERS_MAP = {};
+  for (let tier = 1; tier <= 10; tier++) {
+    TIERS_MAP[tier] = shuffledMasterList.slice((tier - 1) * 3, tier * 3);
+  }
+
+  // State management
+  const TOTAL = 30;
+  let clickCounts = new Array(TOTAL).fill(0);
+  let claimedStatus = new Array(TOTAL).fill(false);
+  const CLICKS_STORAGE = "dailyClicksV5";
+  const CLAIM_STORAGE = "dailyClaimedV5";
+
+  function loadPersistentState() {
+    const savedClicks = localStorage.getItem(CLICKS_STORAGE);
+    if (savedClicks) {
+      try {
+        const parsed = JSON.parse(savedClicks);
+        if (parsed.length === TOTAL) clickCounts = parsed;
+      } catch(e) {}
+    }
+    const savedClaim = localStorage.getItem(CLAIM_STORAGE);
+    if (savedClaim) {
+      try {
+        const parsedClaim = JSON.parse(savedClaim);
+        if (parsedClaim.length === TOTAL) claimedStatus = parsedClaim;
+      } catch(e) {}
+    }
+  }
+
+  function persistState() {
+    localStorage.setItem(CLICKS_STORAGE, JSON.stringify(clickCounts));
+    localStorage.setItem(CLAIM_STORAGE, JSON.stringify(claimedStatus));
+  }
+
+  function updateTotalDisplay() {
+    const total = clickCounts.reduce((sum, val) => sum + val, 0);
+    document.getElementById("totalClicks").innerText = total;
+  }
+
+  let activeTier = 1;
+
+  function renderCurrentTier() {
+    const gridContainer = document.getElementById("offersGrid");
+    if (!gridContainer) return;
+    gridContainer.innerHTML = "";
+    const offers = TIERS_MAP[activeTier];
+    const tierNamesMap = {
+      1: "Starter Pack", 2: "Bronze Tier", 3: "Silver Tier", 4: "Gold Tier", 5: "Platinum Tier",
+      6: "Emerald Tier", 7: "Ruby Tier", 8: "Sapphire Tier", 9: "Diamond Tier", 10: "Ultimate Vault"
+    };
+    const levelTitle = document.getElementById("levelName");
+    const levelBadge = document.getElementById("levelBadge");
+    if (levelTitle) levelTitle.innerText = `Tier ${activeTier} · ${tierNamesMap[activeTier]}`;
+    if (levelBadge) levelBadge.innerText = "3 Offers";
+
+    offers.forEach((offer) => {
+      const globalIdx = offer.globalId;
+      const count = clickCounts[globalIdx];
+      const isClaimed = claimedStatus[globalIdx];
+      const hasClick = count > 0;
+      
+      const btn = document.createElement("a");
+      if (!isClaimed) {
+        btn.href = offer.link;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      } else {
+        btn.href = "javascript:void(0);";
+      }
+      btn.className = `offer-btn ${hasClick ? "clicked" : ""} ${isClaimed ? "disabled" : ""}`;
+      btn.setAttribute("data-global", globalIdx);
+      
+      btn.innerHTML = `
+        <div class="btn-left">
+          <i class="fas fa-${offer.icon}"></i>
+          <span>${offer.name}</span>
+        </div>
+        <div class="click-count">${count}</div>
+      `;
+      
+      if (!isClaimed) {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (claimedStatus[globalIdx]) return false;
+          
+          claimedStatus[globalIdx] = true;
+          clickCounts[globalIdx] += 1;
+          persistState();
+          updateTotalDisplay();
+          renderCurrentTier();
+          
+          window.open(offer.link, "_blank");
+          return false;
+        });
+      } else {
+        btn.style.cursor = "not-allowed";
+        btn.onclick = (e) => { e.preventDefault(); return false; };
+      }
+      
+      gridContainer.appendChild(btn);
+    });
+  }
+
+  function setActiveTier(tierNum) {
+    activeTier = tierNum;
+    document.querySelectorAll(".level-btn").forEach(btn => {
+      const val = parseInt(btn.getAttribute("data-level"));
+      if (val === tierNum) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    document.querySelectorAll(".mobile-tier-btn").forEach(btn => {
+      const val = parseInt(btn.getAttribute("data-level"));
+      if (val === tierNum) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentTier();
+  }
+
+  function resetAllCountersAndClaims() {
+    for (let i = 0; i < TOTAL; i++) {
+      clickCounts[i] = 0;
+      claimedStatus[i] = false;
+    }
+    persistState();
+    updateTotalDisplay();
+    renderCurrentTier();
+  }
+
+  function buildTierTriggers() {
+    const desktopContainer = document.getElementById("desktopTriggers");
+    const mobileContainer = document.getElementById("mobileTriggers");
+    if (!desktopContainer || !mobileContainer) return;
+    desktopContainer.innerHTML = "";
+    mobileContainer.innerHTML = "";
+    
+    for (let i = 1; i <= 10; i++) {
+      const dBtn = document.createElement("div");
+      dBtn.className = "level-btn";
+      dBtn.setAttribute("data-level", i);
+      dBtn.innerHTML = `<i class="fas fa-tag"></i> ${i}`;
+      dBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setActiveTier(i);
+      });
+      desktopContainer.appendChild(dBtn);
+      
+      const mBtn = document.createElement("div");
+      mBtn.className = "mobile-tier-btn";
+      mBtn.setAttribute("data-level", i);
+      mBtn.innerHTML = `<i class="fas fa-tag"></i> ${i}`;
+      mBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setActiveTier(i);
+      });
+      mobileContainer.appendChild(mBtn);
+    }
+  }
+
+  loadPersistentState();
+  buildTierTriggers();
+  setActiveTier(1);
+  updateTotalDisplay();
+  
+  const resetBtn = document.getElementById("resetAllBtn");
+  if (resetBtn) resetBtn.addEventListener("click", resetAllCountersAndClaims);
+</script>
+</body>
+</html>
